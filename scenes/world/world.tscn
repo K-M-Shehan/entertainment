@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://buwwn70el5oe" path="res://assets/world/dirt_full_new.png" id="1_dphjl"]
 [ext_resource type="PackedScene" uid="uid://b5edq370ehn07" path="res://scenes/player/player.tscn" id="2_sl2e5"]
+[ext_resource type="PackedScene" uid="uid://xlngsofrspah" path="res://scenes/enemy/enemy.tscn" id="3_1fp7r"]
 
 [node name="World" type="Node2D" unique_id=441128007]
 
@@ -14,3 +15,6 @@ region_rect = Rect2(0, 0, 4000, 4000)
 
 [node name="Player" parent="." unique_id=162735895 instance=ExtResource("2_sl2e5")]
 position = Vector2(-2, -2)
+
+[node name="Enemy" parent="." unique_id=852907841 instance=ExtResource("3_1fp7r")]
+position = Vector2(134, -91)
