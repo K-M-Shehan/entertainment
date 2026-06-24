@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dlmeys3cykmcr"]
 
-[ext_resource type="Texture2D" uid="uid://buwwn70el5oe" path="res://assets/world/dirt_full_new.png" id="1_dphjl"]
+[ext_resource type="Texture2D" uid="uid://eo66lwru5piq" path="res://assets/world/ground.png" id="1_1fp7r"]
 [ext_resource type="PackedScene" uid="uid://b5edq370ehn07" path="res://scenes/player/player.tscn" id="2_sl2e5"]
 [ext_resource type="PackedScene" uid="uid://xlngsofrspah" path="res://scenes/enemy/enemy.tscn" id="3_1fp7r"]
 
@@ -9,7 +9,7 @@
 [node name="SpriteBackground" type="Sprite2D" parent="." unique_id=250415448]
 texture_filter = 2
 texture_repeat = 2
-texture = ExtResource("1_dphjl")
+texture = ExtResource("1_1fp7r")
 region_enabled = true
 region_rect = Rect2(0, 0, 4000, 4000)
 

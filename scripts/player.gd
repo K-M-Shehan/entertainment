@@ -1,6 +1,7 @@
 extends CharacterBody2D
 
 var movement_speed : float = 40.0
+var hp = 80
 	
 func _physics_process(delta: float) -> void:
 	movement()
@@ -13,3 +14,8 @@ func movement():
 	velocity = mov.normalized() * movement_speed
 	
 	move_and_slide()
+
+
+func _on_hurtbox_hurt(damage: Variant) -> void:
+	hp -= damage
+	print(hp)

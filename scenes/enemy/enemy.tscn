@@ -2,10 +2,18 @@
 
 [ext_resource type="Texture2D" uid="uid://ykeo7vayrmi5" path="res://assets/enemy/kolbold_weak.png" id="1_4a83h"]
 [ext_resource type="Script" uid="uid://d35w30xqhte33" path="res://scripts/enemy.gd" id="1_a3pup"]
+[ext_resource type="PackedScene" uid="uid://peqpf355gq07" path="res://scenes/utility/hurtbox.tscn" id="3_40wdo"]
+[ext_resource type="PackedScene" uid="uid://bvcik8xiga1nt" path="res://scenes/utility/hitbox.tscn" id="4_tjssy"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_5kv60"]
 radius = 4.0
 height = 16.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tjssy"]
+size = Vector2(21, 27)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gl05p"]
+size = Vector2(8, 18)
 
 [node name="Enemy" type="CharacterBody2D" unique_id=852907841]
 motion_mode = 1
@@ -18,3 +26,26 @@ hframes = 2
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1301231005]
 position = Vector2(2, 3)
 shape = SubResource("CapsuleShape2D_5kv60")
+
+[node name="Hurtbox" parent="." unique_id=1385339840 instance=ExtResource("3_40wdo")]
+collision_layer = 4
+collision_mask = 4
+
+[node name="CollisionShape2D" parent="Hurtbox" index="0" unique_id=1134415462]
+visible = false
+position = Vector2(0.5, 2.5)
+shape = SubResource("RectangleShape2D_tjssy")
+
+[node name="Hitbox" parent="." unique_id=1350222704 instance=ExtResource("4_tjssy")]
+position = Vector2(22.89318, 3.0305367)
+collision_layer = 2
+collision_mask = 2
+
+[node name="CollisionShape2D" parent="Hitbox" index="0" unique_id=1067269163]
+position = Vector2(-21.89318, -0.030536652)
+shape = SubResource("RectangleShape2D_gl05p")
+
+[connection signal="hurt" from="Hurtbox" to="." method="_on_hurtbox_hurt"]
+
+[editable path="Hurtbox"]
+[editable path="Hitbox"]
