@@ -32,7 +32,6 @@ collision_layer = 4
 collision_mask = 4
 
 [node name="CollisionShape2D" parent="Hurtbox" index="0" unique_id=1134415462]
-visible = false
 position = Vector2(0.5, 2.5)
 shape = SubResource("RectangleShape2D_tjssy")
 

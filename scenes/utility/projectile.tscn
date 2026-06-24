@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://b3hvmfnmji34t"]
+
+[ext_resource type="Script" uid="uid://c1yn7si4ho26u" path="res://scripts/projectile.gd" id="1_0krvu"]
+[ext_resource type="Texture2D" uid="uid://cc5hsxf8c2q5s" path="res://assets/utility/projectile.png" id="1_s7oui"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_0krvu"]
+radius = 5.0
+
+[node name="Projectile" type="CharacterBody2D" unique_id=683993077]
+script = ExtResource("1_0krvu")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=91111773]
+texture = ExtResource("1_s7oui")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=525797820]
+shape = SubResource("CircleShape2D_0krvu")

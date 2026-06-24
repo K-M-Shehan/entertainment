@@ -1,21 +1,62 @@
 extends CharacterBody2D
 
-var movement_speed : float = 40.0
-var hp = 80
-	
-func _physics_process(delta: float) -> void:
-	movement()
+@export var speed = 50.0
+@export var projectile_scene : PackedScene
 
-func movement():
-	var x_mov = Input.get_action_strength("right") - Input.get_action_strength("left")
-	var y_mov = Input.get_action_strength("down") - Input.get_action_strength("up")
-	var mov = Vector2(x_mov, y_mov)
-	
-	velocity = mov.normalized() * movement_speed
-	
+var charging = false
+var wheel_angle = 0.0
+
+@onready var wheel = $"../UI/WheelUI"
+
+func _physics_process(delta):
+
+	var direction = Input.get_vector(
+		"left",
+		"right",
+		"up",
+        "down"
+	)
+
+	velocity = direction * speed
+
 	move_and_slide()
 
+func _process(delta):
 
-func _on_hurtbox_hurt(damage: Variant) -> void:
-	hp -= damage
-	print(hp)
+	if Input.is_action_just_pressed("attack"):
+
+		charging = true
+		wheel_angle = 0
+
+		wheel.show_wheel()
+
+	if charging:
+
+		wheel_angle += 360 * delta
+
+		wheel.update_pointer(wheel_angle)
+
+	if Input.is_action_just_released("attack") and charging:
+
+		shoot()
+
+		charging = false
+
+		wheel.hide_wheel()
+
+func shoot():
+
+	var projectile = projectile_scene.instantiate()
+
+	get_tree().current_scene.add_child(projectile)
+
+	projectile.global_position = global_position
+
+	var direction = (
+		get_global_mouse_position()
+		- global_position
+	).normalized()
+
+	var power = wheel.get_power()
+
+	projectile.launch(direction, power)

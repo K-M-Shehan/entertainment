@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://bb5641l21chq6"]
+
+[ext_resource type="Script" uid="uid://b30gc4imn1d0f" path="res://scripts/wheel_ui.gd" id="1_ahbaw"]
+[ext_resource type="Texture2D" uid="uid://5q4tdskiremo" path="res://assets/utility/wheel.png" id="2_03cs3"]
+
+[node name="WheelUI" type="Control" unique_id=1524359441]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_ahbaw")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1486622242]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 8.975
+anchor_bottom = 8.975
+offset_left = 3.0
+offset_top = -167.0
+offset_right = 161.0
+offset_bottom = -9.0
+texture = ExtResource("2_03cs3")
+
+[node name="Pointer" type="ColorRect" parent="." unique_id=543326082]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.05
+anchor_top = 8.842
+anchor_right = 0.05
+anchor_bottom = 8.842
+offset_left = 78.0
+offset_top = -76.67999
+offset_right = 81.0
+offset_bottom = -17.679993
+color = Color(0.99999994, 0.04050286, 0.022352692, 1)
